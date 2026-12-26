@@ -1386,9 +1386,24 @@
       if (this.exitCooldown <= 0) {
         for (const ex of (reg.exits || [])) {
           if (Math.hypot(p.x - ex.x, p.y - ex.y) < ex.r) {
-            if (!st.worldFlags.chapter1Settled && reg.id === 'village' && (ex.to === 'orchard' || ex.to === 'woods')) {
-              this.exitCooldown = 2.0;
-              this.toast('🏡 Settle into Emberbrook Square first! Speak with Clara by the well & try 2 cozy Day-1 activities.');
+            const beyondSquare = ex.to !== 'village' && ex.to !== 'home';
+            if (!st.worldFlags.chapter1Settled && beyondSquare) {
+              this.exitCooldown = 3.0;
+              const clara = (window.LARKFEN_NPCS?.NPCS || []).find(n => n.id === 'clara');
+              if (clara) {
+                const guarded = {
+                  ...clara,
+                  getDialogue: () => ({
+                    mood: 'Gentle but Firm',
+                    greeting: `${st.player.name}, don’t hurry past the square yet. Please settle into your cottage, speak with Toby and try two cozy Day-One activities: planting, fishing, foraging, or meeting a neighbor. The outer trails will open once you know Emberbrook safely.`,
+                    choices: [
+                      { label: '“I’ll get used to the square first.”', action: 'close' },
+                      { label: '“Which activities do you recommend?”', action: 'close', line: 'Plant a few herbs, cast a line from the brook pier, forage a nearby patch, or say hello to Toby. Two should help you feel at home.' }
+                    ]
+                  })
+                };
+                this.ui.openDialogue(guarded);
+              }
               return;
             }
             this.transitionTo(ex.to, ex.tx, ex.ty, ex.facing || null);

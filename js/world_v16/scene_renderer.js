@@ -189,6 +189,33 @@
         ctx.fillRect(0, 0, scene.w, scene.h);
       }
 
+      // LAYER 1b: Authoritative visible routes. Every exit shown on the map
+      // is backed by a real dirt trail, never a decorative path that ends nowhere.
+      if (scene.routes && scene.routes.length) {
+        ctx.save();
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        for (const route of scene.routes) {
+          if (!route.points || route.points.length < 2) continue;
+          const width = route.width || 46;
+          ctx.beginPath();
+          ctx.moveTo(route.points[0].x, route.points[0].y);
+          for (let i = 1; i < route.points.length; i++) ctx.lineTo(route.points[i].x, route.points[i].y);
+          ctx.strokeStyle = 'rgba(58, 45, 30, 0.22)';
+          ctx.lineWidth = width + 8;
+          ctx.stroke();
+          ctx.strokeStyle = route.color || '#b7a16f';
+          ctx.lineWidth = width;
+          ctx.stroke();
+          ctx.strokeStyle = 'rgba(238, 217, 164, 0.34)';
+          ctx.lineWidth = Math.max(8, width * 0.28);
+          ctx.setLineDash([10, 14]);
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
+        ctx.restore();
+      }
+
       // LAYER 2: Animated water surface strictly clipped to waterZones minus bridges/docks
       if (scene.waterZones && scene.waterZones.length && g.environment && typeof g.environment.drawAnimatedWater === 'function') {
         g.environment.drawAnimatedWater(ctx, scene, timeSec, st.time.weather, st.settings.reducedMotion, g.animals, null);
@@ -472,6 +499,8 @@
             ctx.beginPath(); ctx.ellipse(x + 1, y + 2, 14, 5, 0, 0, Math.PI * 2); ctx.fill();
             ctx.fillStyle = '#3d2514'; ctx.fillRect(x - 3, y - 30, 6, 31);
             ctx.fillStyle = '#7c4f2b'; ctx.fillRect(x - 2, y - 29, 4, 29);
+            ctx.fillStyle = '#2a180c';
+            ctx.fillRect(x - 21, y - 31, 42, 4);
             ctx.fillStyle = '#2d1a0d';
             ctx.beginPath(); ctx.moveTo(x - 1, y - 26); ctx.lineTo(x + 14, y - 26); ctx.lineTo(x + 19, y - 22); ctx.lineTo(x + 14, y - 18); ctx.lineTo(x - 1, y - 18); ctx.closePath(); ctx.fill();
             ctx.fillStyle = '#b9834c';

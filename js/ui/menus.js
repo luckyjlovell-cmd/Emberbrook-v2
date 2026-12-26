@@ -881,6 +881,23 @@
       return window.LARKFEN_ASSETS?.portraits?.[id] || window.LARKFEN_ASSETS?.sprites?.[fallbackSpriteKey];
     }
 
+    openTopPopup(html, onClose = null) {
+      const popup = document.getElementById('top-popup');
+      if (!popup) return;
+      popup.innerHTML = html;
+      popup.classList.remove('hidden');
+      popup._onClose = onClose;
+    }
+
+    closeTopPopup() {
+      const popup = document.getElementById('top-popup');
+      if (!popup) return;
+      popup.classList.add('hidden');
+      popup.innerHTML = '';
+      if (typeof popup._onClose === 'function') popup._onClose();
+      popup._onClose = null;
+    }
+
     openDialogue(npc) {
       if (this.modalOpen) this.closeModal();
       if (this.menuOpen) this.closeMenu();
@@ -1592,7 +1609,7 @@
           : `<div class="row-gap end"><button class="btn primary small" id="echo-close">Close</button></div>`}
       `, () => this.api._syncAudioTheme());
 
-      const done = () => this.closeModal();
+      const done = () => this.closeTopPopup();
       const xBtn = document.getElementById('tp-x');
       if (xBtn) xBtn.onclick = done;
       if (choices) {
