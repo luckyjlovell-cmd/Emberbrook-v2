@@ -189,32 +189,6 @@
         ctx.fillRect(0, 0, scene.w, scene.h);
       }
 
-      // LAYER 1b: Authoritative visible routes. Every exit shown on the map
-      // is backed by a real dirt trail, never a decorative path that ends nowhere.
-      if (scene.routes && scene.routes.length) {
-        ctx.save();
-        ctx.lineCap = 'round';
-        ctx.lineJoin = 'round';
-        for (const route of scene.routes) {
-          if (!route.points || route.points.length < 2) continue;
-          const width = route.width || 46;
-          ctx.beginPath();
-          ctx.moveTo(route.points[0].x, route.points[0].y);
-          for (let i = 1; i < route.points.length; i++) ctx.lineTo(route.points[i].x, route.points[i].y);
-          ctx.strokeStyle = 'rgba(58, 45, 30, 0.22)';
-          ctx.lineWidth = width + 8;
-          ctx.stroke();
-          ctx.strokeStyle = route.color || '#b7a16f';
-          ctx.lineWidth = width;
-          ctx.stroke();
-          ctx.strokeStyle = 'rgba(238, 217, 164, 0.34)';
-          ctx.lineWidth = Math.max(8, width * 0.28);
-          ctx.setLineDash([10, 14]);
-          ctx.stroke();
-          ctx.setLineDash([]);
-        }
-        ctx.restore();
-      }
 
       // LAYER 2: Animated water surface strictly clipped to waterZones minus bridges/docks
       if (scene.waterZones && scene.waterZones.length && g.environment && typeof g.environment.drawAnimatedWater === 'function') {
@@ -419,34 +393,28 @@
               ctx.drawImage(crateImg, Math.round(fg.x - dw / 2 + rustle), Math.round(fg.y - dh + 4), dw, dh);
             } else if (item === 'cedar_wood') {
               const x = Math.round(fg.x + rustle), y = Math.round(fg.y);
-              ctx.fillStyle = 'rgba(16, 26, 14, 0.34)';
-              ctx.beginPath(); ctx.ellipse(x + 2, y + 3, 25, 6.5, 0.08, 0, Math.PI * 2); ctx.fill();
+              ctx.fillStyle = 'rgba(16, 26, 14, 0.26)';
+              ctx.beginPath(); ctx.ellipse(x + 2, y + 3, 17, 5, 0.08, 0, Math.PI * 2); ctx.fill();
               ctx.translate(x, y);
-              ctx.rotate(0.08);
+              ctx.lineCap = 'round';
+              ctx.strokeStyle = '#6e4930';
+              ctx.lineWidth = 3;
               ctx.beginPath();
-              ctx.moveTo(-23, -4);
-              ctx.quadraticCurveTo(-6, -13, 18, -10);
-              ctx.quadraticCurveTo(23, -4, 18, 3);
-              ctx.quadraticCurveTo(-5, 6, -23, 1);
-              ctx.closePath();
-              ctx.fillStyle = '#382315'; ctx.fill();
-              ctx.lineWidth = 1.6; ctx.strokeStyle = '#24150c'; ctx.stroke();
-              ctx.beginPath();
-              ctx.moveTo(-21, -3);
-              ctx.quadraticCurveTo(-5, -11, 16, -8.5);
-              ctx.quadraticCurveTo(19, -4, 16, 1.5);
-              ctx.quadraticCurveTo(-5, 4, -21, 0);
-              ctx.closePath();
-              ctx.fillStyle = '#855736'; ctx.fill();
-              ctx.fillStyle = '#b07b4f';
-              ctx.beginPath(); ctx.ellipse(-2, -6, 15, 3, -0.06, 0, Math.PI * 2); ctx.fill();
-              ctx.fillStyle = '#d4a676'; ctx.beginPath(); ctx.ellipse(17.5, -3.5, 3.2, 5.2, 0, 0, Math.PI * 2); ctx.fill();
-              ctx.fillStyle = '#9c6c42'; ctx.beginPath(); ctx.ellipse(17.5, -3.5, 1.4, 2.4, 0, 0, Math.PI * 2); ctx.fill();
+              ctx.moveTo(-10, 1); ctx.quadraticCurveTo(-4, -8, 7, -13);
+              ctx.moveTo(-2, 2); ctx.quadraticCurveTo(3, -7, 14, -9);
+              ctx.moveTo(8, 2); ctx.quadraticCurveTo(10, -5, 17, -4);
+              ctx.stroke();
+              ctx.strokeStyle = '#90ad62';
+              ctx.lineWidth = 2;
               if (!depleted) {
-                ctx.fillStyle = '#5a8f38';
-                ctx.beginPath(); ctx.arc(-11, -7, 5.2, 0, Math.PI * 2); ctx.arc(4, -9, 4.5, 0, Math.PI * 2); ctx.fill();
-                ctx.fillStyle = '#82b84c';
-                ctx.beginPath(); ctx.arc(-12, -8.5, 3.2, 0, Math.PI * 2); ctx.arc(3, -10.2, 2.6, 0, Math.PI * 2); ctx.fill();
+                for (let i = 0; i < 7; i++) {
+                  const lx = -9 + i * 4;
+                  const ly = -1 - (i % 3) * 4;
+                  ctx.beginPath();
+                  ctx.moveTo(lx, ly);
+                  ctx.lineTo(lx + 3, ly - 5);
+                  ctx.stroke();
+                }
               }
             } else if (item === 'quartz_shard') {
               const x = Math.round(fg.x + rustle), y = Math.round(fg.y);

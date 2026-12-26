@@ -145,11 +145,6 @@
       stoneZones: [
         { shape: 'circle', x: 672, y: 310, r: 165 }
       ],
-      routes: [
-        { points: [{x:672,y:446},{x:960,y:390},{x:1318,y:304}], width: 54, color: '#b8a477' },
-        { points: [{x:672,y:446},{x:672,y:734}], width: 52, color: '#b8a477' },
-        { points: [{x:672,y:446},{x:350,y:404},{x:34,y:392}], width: 50, color: '#b8a477' }
-      ],
       exits: [
         { x: 1318, y: 304, r: 44, to: 'orchard', tx: 88,  ty: 422, facing: 'right', label: 'Briarwood Orchard →' },
         { x: 672,  y: 734, r: 44, to: 'woods',   tx: 688, ty: 88,  facing: 'down',  label: 'Mossveil Woods ↓' }
@@ -161,8 +156,7 @@
       ],
       forageables: [
         { id: 'fg_v1', x: 382, y: 362, item: 'sunberry',       label: 'Sunberry Bush' },
-        { id: 'fg_v2', x: 975, y: 387, item: 'clover_blossom', label: 'Clover Patch' },
-        { id: 'fg_v3', x: 237, y: 683, item: 'cedar_wood',     label: 'Fallen Cedar' }
+        { id: 'fg_v2', x: 975, y: 387, item: 'clover_blossom', label: 'Clover Patch' }
       ],
       landmarks: [
         { id: 'well', objectId: 'vil_well', x: 672, y: 364, r: 78, label: 'Emberbrook Well-Spring', action: 'Examine', type: 'well' },
@@ -249,10 +243,6 @@
       cliffZones: [
         { shape: 'poly', pts: [[0, 206], [388, 206], [404, 314], [0, 314]], label: 'Windmill South Cliff' },
         { shape: 'poly', pts: [[470, 54], [546, 54], [546, 206], [470, 206]], label: 'Windmill East Cliff' }
-      ],
-      routes: [
-        { points: [{x:26,y:422},{x:564,y:376},{x:1318,y:400}], width: 48, color: '#b39a66' },
-        { points: [{x:564,y:376},{x:780,y:520},{x:996,y:734}], width: 46, color: '#b39a66' }
       ],
       exits: [
         { x: 26,  y: 422, r: 44, to: 'village', tx: 1248, ty: 304, facing: 'left', label: '← Emberbrook Square' },
@@ -341,10 +331,6 @@
       cliffZones: [
         { shape: 'rect', x: 642, y: 462, w: 350, h: 118, label: 'Mid-East Cliff' },
         { shape: 'rect', x: 1154, y: 468, w: 190, h: 116, label: 'East Cliff' }
-      ],
-      routes: [
-        { points: [{x:688,y:26},{x:672,y:316},{x:672,y:696}], width: 50, color: '#9b9766' },
-        { points: [{x:672,y:316},{x:960,y:314},{x:1318,y:314}], width: 46, color: '#9b9766' }
       ],
       exits: [
         { x: 688,  y: 26,  r: 44, to: 'village', tx: 672, ty: 696, facing: 'up',    label: '↑ Emberbrook Square' },
@@ -437,10 +423,6 @@
       ],
       stoneZones: [
         { shape: 'circle', x: 326, y: 158, r: 145 }
-      ],
-      routes: [
-        { points: [{x:666,y:26},{x:666,y:366},{x:666,y:684}], width: 50, color: '#b39a66' },
-        { points: [{x:666,y:366},{x:320,y:340},{x:26,y:314}], width: 46, color: '#b39a66' }
       ],
       exits: [
         { x: 666, y: 26,  r: 44, to: 'orchard', tx: 996,  ty: 684, facing: 'up',   label: '↑ Briarwood Orchard' },
@@ -807,9 +789,6 @@
     mapDesc: 'Sunlit ocean beach with turquoise waves, tide pools, coastal tackle stall, and a weathered fishing dock.',
     fastTravel: { x: 420, y: 405 }, spawn: { x: 140, y: 400 },
     bounds: { minX: 20, maxX: 1120, minY: 30, maxY: 730 },
-    routes: [
-      { points: [{x:34,y:400},{x:420,y:405},{x:960,y:420}], width: 56, color: '#c9b47a' }
-    ],
     objects: [
       { id: 'bc_boathouse',  templateId: 'cottage',       x: 240, y: 555, label: 'Harbor Boathouse' },
       { id: 'bc_stall',      templateId: 'market_stall',  x: 420, y: 170, label: 'Coastal Tackle Stall' },
@@ -862,9 +841,6 @@
     mapDesc: 'Lantern-lit entrance chamber of an underground cave network with glowing cyan quartz and a subterranean stream.',
     fastTravel: { x: 650, y: 280 }, spawn: { x: 672, y: 192 },
     bounds: { minX: 110, maxX: 1220, minY: 115, maxY: 705 },
-    routes: [
-      { points: [{x:672,y:135},{x:672,y:380},{x:672,y:705}], width: 52, color: '#9a9a72' }
-    ],
     objects: [
       { id: 'cv_arch',      templateId: 'ruin_arch',       x: 672, y: 160, label: 'Cave Threshold Arch' },
       { id: 'cv_shrine',    templateId: 'shrine_pedestal', x: 870, y: 265, label: 'Quartz Resonance Pedestal' },
@@ -913,9 +889,6 @@
     mapDesc: 'Rolling golden wildflowers, sunlit wooden beehives, and mossy stone walls leading north to the Sunken Greenhouse.',
     fastTravel: { x: 672, y: 392 }, spawn: { x: 1210, y: 392 },
     bounds: { minX: 24, maxX: 1320, minY: 26, maxY: 730 },
-    routes: [
-      { points: [{x:1308,y:392},{x:870,y:392},{x:672,y:392},{x:672,y:42}], width: 50, color: '#b8a477' }
-    ],
     objects: [
       { id: 'md_hives_1',   templateId: 'beehives',      x: 340, y: 295, label: 'Meadow Beehives' },
       { id: 'md_oak_1',     templateId: 'oak_tree',      x: 520, y: 195, label: 'Sunlit Meadow Oak' },
@@ -963,9 +936,6 @@
     mapDesc: 'Shattered glass conservatory ruins bathed in sunbeams, with mossy stone paths, rare moonpetals, and a central fountain.',
     fastTravel: { x: 672, y: 560 }, spawn: { x: 672, y: 642 },
     bounds: { minX: 70, maxX: 1274, minY: 85, maxY: 725 },
-    routes: [
-      { points: [{x:672,y:716},{x:672,y:560},{x:672,y:85}], width: 48, color: '#aaa27a' }
-    ],
     objects: [
       { id: 'gh_bush_1',   templateId: 'bush_flowers',    x: 390, y: 325, label: 'Moonpetal Planter' },
       { id: 'gh_bush_2',   templateId: 'bush_flowers',    x: 945, y: 330, label: 'Ancient Fern Bed' },

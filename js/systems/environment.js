@@ -72,36 +72,34 @@
       for (const dk of (reg.docks || [])) this._traceShape(ctx, dk);
       ctx.clip('evenodd');
 
-      // 1. Soft directional flowing current streaks
+      // 1. Long painted current ribbons: fewer, larger, and more natural than
+      // the previous tiled dash grid.
       ctx.lineCap = 'round';
-      ctx.strokeStyle = style.waveColor;
+      ctx.lineJoin = 'round';
       const t = nowSec * motionScale;
-      const spacingX = style.kind === 'pond' ? 74 : 58;
-      const spacingY = style.kind === 'ocean' ? 28 : 24;
-      for (const wz of reg.waterZones) {
-        let minX = wz.x ?? 0, minY = wz.y ?? 0, maxX = (wz.x ?? 0) + (wz.w ?? 0), maxY = (wz.y ?? 0) + (wz.h ?? 0);
-        if (wz.shape === 'poly' && wz.pts) {
-          minX = 1e9; minY = 1e9; maxX = -1e9; maxY = -1e9;
-          for (const pt of wz.pts) {
-            if (pt[0] < minX) minX = pt[0]; if (pt[1] < minY) minY = pt[1];
-            if (pt[0] > maxX) maxX = pt[0]; if (pt[1] > maxY) maxY = pt[1];
-          }
-        }
-        const spanW = Math.max(1, maxX - minX + spacingX);
-        const spanH = Math.max(1, maxY - minY + spacingY);
-        for (let y0 = minY; y0 < maxY; y0 += spacingY) {
-          const rowShift = ((y0 * 13) % spacingX);
-          for (let x0 = minX - spacingX; x0 < maxX + spacingX; x0 += spacingX) {
-            const px = minX + ((((x0 + rowShift + t * style.flowX) - minX) % spanW) + spanW) % spanW;
-            const py = minY + ((((y0 + t * style.flowY * 0.45) - minY) % spanH) + spanH) % spanH;
-            const len = style.kind === 'ocean' ? 22 : (style.kind === 'pond' ? 12 : 17);
-            const wob = Math.sin(t * 2.2 + px * 0.04 + py * 0.05) * 2.2;
-            ctx.lineWidth = style.kind === 'ocean' ? 2.0 : 1.5;
-            ctx.beginPath();
-            ctx.moveTo(px, py);
-            ctx.quadraticCurveTo(px + len * 0.5, py + wob, px + len, py + (style.flowY * 0.08));
-            ctx.stroke();
-          }
+      const ribbonCount = style.kind === 'ocean' ? 15 : style.kind === 'pond' ? 8 : 11;
+      for (let i = 0; i < ribbonCount; i++) {
+        const lane = (i / ribbonCount) * reg.h;
+        const baseY = ((lane + t * (style.flowY + 2.5)) % (reg.h + 120)) - 60;
+        const baseX = ((i * 137 + t * style.flowX * 3.2) % (reg.w + 260)) - 130;
+        const len = style.kind === 'ocean' ? 150 : 95;
+        const curve = Math.sin(t * 0.7 + i * 1.9) * 8;
+        ctx.strokeStyle = i % 3 === 0 ? 'rgba(239,255,250,0.34)' : style.waveColor;
+        ctx.lineWidth = i % 4 === 0 ? 3.2 : 1.8;
+        ctx.beginPath();
+        ctx.moveTo(baseX, baseY);
+        ctx.bezierCurveTo(baseX + len * 0.25, baseY - 7 + curve,
+                          baseX + len * 0.68, baseY + 9 - curve,
+                          baseX + len, baseY + 2);
+        ctx.stroke();
+
+        if (i % 3 === 1) {
+          ctx.strokeStyle = 'rgba(255,246,194,0.16)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(baseX + 18, baseY + 5);
+          ctx.quadraticCurveTo(baseX + len * 0.56, baseY + 13, baseX + len - 18, baseY + 7);
+          ctx.stroke();
         }
       }
 

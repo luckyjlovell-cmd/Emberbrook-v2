@@ -1137,6 +1137,27 @@
       document.getElementById('hud-region').textContent = reg ? reg.name : 'Emberbrook';
       document.getElementById('hud-clock').textContent = `Day ${st.time.day} · ${season} · ${clock} · ${st.time.weather}`;
       document.getElementById('hud-objective').textContent = q ? q.getStatus(st) : '';
+      const activitiesEl = document.getElementById('hud-starting-activities');
+      if (activitiesEl) {
+        if (!st.worldFlags.chapter1Settled) {
+          const activities = [
+            ['plant', 'Plant herbs', st.worldFlags.day1Planted],
+            ['fish', 'Fish the brook', st.worldFlags.day1Fished],
+            ['forage', 'Gather forage', st.worldFlags.day1Foraged],
+            ['talk', 'Meet Toby', st.worldFlags.day1MetToby]
+          ];
+          const completed = activities.filter(([, , done]) => done).length;
+          activitiesEl.classList.add('show');
+          activitiesEl.innerHTML =
+            `<div style="grid-column:1/-1;color:#ffe7a8;font-weight:700">Choose 2 activities (${completed}/2)</div>` +
+            activities.map(([, label, done]) =>
+              `<div class="activity-step ${done ? 'done' : ''}">${done ? '✓' : '○'} ${label}</div>`
+            ).join('');
+        } else {
+          activitiesEl.classList.remove('show');
+          activitiesEl.innerHTML = '';
+        }
+      }
       const totalEchoes = Object.keys(window.LARKFEN_WORLD?.ECHO_MEMORIES || {}).length || 12;
       const totalChests = Object.values(window.LARKFEN_WORLD?.REGIONS || {}).reduce((s, r) => s + (r.chests ? r.chests.length : 0), 0) || 12;
       document.getElementById('hud-stats').textContent = `🔔 ${st.echoes.length}/${totalEchoes} · 🧰 ${st.chests.length}/${totalChests} · 🪙 ${st.coins} · 🐟 ${st.fishing.totalCaught || 0} · ★ Lv.${st.rank?.level || 1}`;
