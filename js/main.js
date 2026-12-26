@@ -1,4 +1,4 @@
-// Emberbrook: The Quiet Tide v1.0 — Core Engine, Renderer, Lighting, Controls & State Coordinator
+// Emberbrook: The Quiet Tide v2.1.1 — Core Engine, Renderer, Lighting, Controls & State Coordinator
 (function () {
   class LarkfenGame {
     constructor() {
@@ -373,7 +373,7 @@
       if (st.discoveredRegions.includes('lighthouse_room')) this.completeQuest('side_belfry_study');
       if (Object.keys(st.fishing.records || {}).length >= 6) this.completeQuest('side_angler');
       if ((st.story?.discoveries || []).length >= 5) this.completeQuest('side_discoveries');
-      if (st.chests.length >= 8) this.completeQuest('side_relic_hunter');
+      if (st.chests.length >= 12) this.completeQuest('side_relic_hunter');
       if (st.worldFlags.dorianNotesFound && (st.story?.discoveries || []).includes('disc_dorian_equation')) {
         this.completeQuest('side_dorian_truth');
       }
@@ -649,13 +649,13 @@
           this.ui.openWellFinale(0);
         } else if (st.echoes.length >= 4 && !st.worldFlags.dorianOutcome) {
           this.ui.openModal('Emberbrook Well-Spring', `
-            <p>Aunt Maren’s brass lamp hums with ${st.echoes.length}/8 Tide-Chimes, yet static from Saltcrest Point dampens the spring. Resolve <strong>Dr. Dorian’s dampener array</strong> on Saltcrest Point first.</p>
+            <p>Aunt Maren’s brass lamp hums with ${st.echoes.length}/12 Tide-Chimes, yet static from Saltcrest Point dampens the spring. Resolve <strong>Dr. Dorian’s dampener array</strong> on Saltcrest Point first.</p>
             <div class="row-gap end"><button class="btn primary" id="lm-ok">Understood</button></div>
           `);
           document.getElementById('lm-ok').onclick = () => this.ui.closeModal();
         } else {
           this.ui.openModal('Emberbrook Well-Spring', `
-            <p>Cool spring water shimmers below the mossy rim. Awaken at least 4 Tide-Chimes (${st.echoes.length}/8 found — all 8 unlock Complete Harmony) and resolve Dr. Dorian’s dampeners on Saltcrest Point to awaken the Well-Spring.</p>
+            <p>Cool spring water shimmers below the mossy rim. Awaken at least 4 Tide-Chimes (${st.echoes.length}/12 found — all 12 unlock Complete Harmony) and resolve Dr. Dorian’s dampeners on Saltcrest Point to awaken the Well-Spring.</p>
             <div class="row-gap end"><button class="btn primary" id="lm-ok">Close</button></div>
           `);
           document.getElementById('lm-ok').onclick = () => this.ui.closeModal();

@@ -1,5 +1,11 @@
 # Changelog — Emberbrook: The Quiet Tide
 
+## v2.1.1 — Version & Presentation Cleanup
+- Added the missing site favicon and removed a browser-level 404 request.
+- Synchronized the project version metadata with the live v2.1.1 game build.
+- Updated initial HUD totals for the twelve discoverable Tide-Chime memories.
+- Improved title-screen and save-card presentation guidance for desktop and compact screens.
+
 ## v1.2.0 — World Refinement, Immersion & Playability Overhaul
 - **Physical Environmental Resource Sources (Zero Floating Emojis):** Replaced all loose emoji forage icons with grounded physical resource patches (berry bushes, herb clusters, fallen cedar logs, mineral crystal deposits, mushroom colonies, meadow beehives, harvest baskets) featuring ripe vs. harvested states, leaf-rustle feedback, and fair loot tables.
 - **Per-Node Ecological Regeneration (`save.js` Schema v2):** Replaced universal overnight forage resets with persistent per-node regeneration timers (1–3 days by species, with rain accelerating mushroom and herb regrowth), fully backward-compatible with v1.0/v1.1 saves.

@@ -170,6 +170,23 @@ body.left-handed #action-pad { right: auto; left: max(18px, env(safe-area-inset-
 .slot-meta { font-size: 11.5px; color: #e2d9c2; margin: 4px 0 6px; }
 .title-foot { margin-top: 10px; font-size: 11px; color: var(--muted); }
 
+@media (max-width: 700px), (max-height: 520px) {
+  .title-card {
+    width: min(620px, 96vw);
+    max-height: 96vh;
+    padding: 10px 12px;
+  }
+  .title-card h1 { font-size: clamp(18px, 5vw, 22px); margin: 5px 0 3px; }
+  .title-sub { margin-bottom: 8px; line-height: 1.25; }
+  .title-actions { margin-bottom: 8px; }
+  .slot-grid { grid-template-columns: repeat(3, minmax(150px, 1fr)); overflow-x: auto; }
+  .title-foot { margin-top: 6px; }
+  .hud-card { max-width: 220px; }
+  #hud-objective { max-width: 205px; }
+  .minimap-wrap { max-width: 132px; }
+  #minimap-grid { grid-template-columns: repeat(2, 58px); grid-template-rows: repeat(2, 30px); }
+}
+
 /* Hamburger Menu Shell */
 .menu-shell {
   width: min(790px, 97vw); height: min(500px, 92vh);

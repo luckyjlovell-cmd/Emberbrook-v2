@@ -241,7 +241,7 @@
 
   function getWellFinaleBeats(st) {
     const name = st.player?.name || 'Cael';
-    const fullEight = (st.echoes || []).length >= 8;
+    const fullEight = (st.echoes || []).length >= 12;
     const dOut = st.worldFlags?.dorianOutcome || 'diplomatic';
     const dorianLine = dOut === 'diplomatic'
       ? 'Up on Saltcrest Point, Dr. Dorian lowers his brass spyglass with a relieved smile—already sketching plans to help Emberbrook maintain its chimes.'
@@ -259,7 +259,7 @@
       },
       {
         backdrop: 'woods',
-        eyebrow: fullEight ? 'Complete Harmony · All 8 Tide-Chimes' : 'Awakened Valley',
+        eyebrow: fullEight ? 'Complete Harmony · All 12 Tide-Chimes' : 'Awakened Valley',
         title: 'The Fog Rolls Off the Bay',
         text: `One by one, the valley’s Tide-Chimes answer in chorus. ${fullEight ? 'All eight chimes sing in flawless harmony, turning the brook water clear as sea-glass.' : 'The valley’s rhythm is restored, and any remaining chimes still await whenever you wish to wander.'} ${dorianLine}`
       },

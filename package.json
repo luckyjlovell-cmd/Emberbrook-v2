@@ -1,7 +1,7 @@
 {
   "name": "emberbrook-the-quiet-tide",
-  "version": "1.2.0",
-  "description": "Emberbrook: The Quiet Tide (v1.2) \u2014 Cozy Coastal Narrative RPG",
+  "version": "2.1.1",
+  "description": "Emberbrook: The Quiet Tide (v2.1.1) \u2014 Cozy Coastal Narrative RPG",
   "main": "index.html",
   "scripts": {
     "serve": "python3 -m http.server 8080"

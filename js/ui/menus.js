@@ -1,6 +1,7 @@
 // Emberbrook: The Quiet Tide v2.1.1 — Unified Mobile-Landscape UI, Title Screen, Menus, Dialogue, Shops, Fishing & Duel
 (function () {
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const getEchoTotal = () => Object.keys(window.LARKFEN_WORLD?.ECHO_MEMORIES || {}).length || 12;
 
   class MenuUI {
     constructor(api) {
@@ -31,8 +32,9 @@
       const slots = window.SaveManager.listSlots();
       const recentId = window.SaveManager.getMostRecentSlot();
       const recent = recentId ? slots.find(x => x.id === recentId && !x.empty) : null;
+      const echoTotal = getEchoTotal();
       const continueBtn = recent
-        ? `<button class="btn primary big" id="btn-continue">▶ Continue · ${esc(recent.slotName)} (${esc(recent.playerName)} · ${recent.echoes}/8 Chimes)</button>`
+        ? `<button class="btn primary big" id="btn-continue">▶ Continue · ${esc(recent.slotName)} (${esc(recent.playerName)} · ${recent.echoes}/${echoTotal} Chimes)</button>`
         : '';
 
       const slotCards = slots.map(s => `
@@ -44,7 +46,7 @@
           ${s.empty
             ? `<div class="muted">Empty save slot</div>
                <div class="row-gap"><button class="btn small primary" data-new-slot="${s.id}">Start Here</button></div>`
-            : `<div class="slot-meta">${esc(s.playerName)} · ${esc(s.region)} · ✦ ${s.echoes}/8 · 🪙 ${s.coins} · Ch.${s.act || 1} · ★Lv.${s.rank || 1} · Day ${s.day}</div>
+            : `<div class="slot-meta">${esc(s.playerName)} · ${esc(s.region)} · ✦ ${s.echoes}/${echoTotal} · 🪙 ${s.coins} · Ch.${s.act || 1} · ★Lv.${s.rank || 1} · Day ${s.day}</div>
                <div class="row-gap">
                  <button class="btn small primary" data-load-slot="${s.id}">Load</button>
                  <button class="btn small" data-new-slot="${s.id}">New</button>
@@ -484,7 +486,7 @@
       }).join('');
 
       body.innerHTML = `
-        <h3>Tide-Chimes (${st.echoes.length}/8)</h3>
+        <h3>Tide-Chimes (${st.echoes.length}/${getEchoTotal()})</h3>
         <div class="stack">${cards}</div>
         <h3 style="margin-top:14px">Hidden Letters &amp; Discoveries (${foundDiscs.length}/${discs.length})</h3>
         <div class="stack">${discCards}</div>
@@ -620,7 +622,7 @@
                 <strong>${esc(s.slotName || s.id.replace("_", " ").toUpperCase())} ${s.id === cur ? '<span class="tag">ACTIVE</span>' : ''}</strong>
                 <span class="muted">${s.id.toUpperCase()}</span>
               </div>
-              <div class="slot-meta">${s.empty ? 'Empty slot' : `${esc(s.playerName)} · ${esc(s.region)} · ✦ ${s.echoes}/8 · 🪙 ${s.coins} · Day ${s.day}`}</div>
+              <div class="slot-meta">${s.empty ? 'Empty slot' : `${esc(s.playerName)} · ${esc(s.region)} · ✦ ${s.echoes}/${getEchoTotal()} · 🪙 ${s.coins} · Day ${s.day}`}</div>
               <div class="row-gap">
                 <button class="btn small primary" data-save-to="${s.id}">Save Here</button>
                 ${!s.empty ? `<button class="btn small" data-load-from="${s.id}">Load</button>` : ''}
@@ -1575,7 +1577,7 @@
       const rawChoices = seq && (Array.isArray(seq.choices) ? seq.choices : seq.interpretations);
       const choices = (rawChoices && !isReplay) ? rawChoices : null;
       const rewardPill = !isReplay
-        ? `<span class="tp-meta">${st.echoes.length}/8 · +15🪙 +25XP</span>`
+        ? `<span class="tp-meta">${st.echoes.length}/${getEchoTotal()} · +15🪙 +25XP</span>`
         : `<span class="tp-meta">Memory</span>`;
       this.openTopPopup(`
         <div class="tp-head">

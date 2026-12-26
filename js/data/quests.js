@@ -24,14 +24,14 @@
       getStatus(st) {
         if (st.worldFlags.wellAwakened) return 'Emberbrook Well-Spring awakened — the mainland ferry has returned!';
         if (st.echoes.length >= 4 && st.worldFlags.dorianOutcome) {
-          return st.echoes.length >= 8
-            ? 'All 8 Tide-Chimes singing & Dorian resolved! Awaken the Well-Spring in Emberbrook Square.'
-            : `${st.echoes.length}/8 Tide-Chimes singing & Dorian resolved! Awaken the Well-Spring now, or find all 8 for Complete Harmony.`;
+          return st.echoes.length >= 12
+            ? 'All 12 Tide-Chimes singing & Dorian resolved! Awaken the Well-Spring in Emberbrook Square.'
+            : `${st.echoes.length}/12 Tide-Chimes singing & Dorian resolved! Awaken the Well-Spring now, or find all 12 for Complete Harmony.`;
         }
         if (st.echoes.length >= 4 && !st.worldFlags.dorianOutcome) {
-          return `${st.echoes.length}/8 Tide-Chimes singing! Resolve Dr. Dorian’s dampeners on Saltcrest Point.`;
+          return `${st.echoes.length}/12 Tide-Chimes singing! Resolve Dr. Dorian’s dampeners on Saltcrest Point.`;
         }
-        return `Awaken Tide-Chimes across the valley (${st.echoes.length}/8; at least 4 needed for the Well-Spring).`;
+        return `Awaken Tide-Chimes across the valley (${st.echoes.length}/12; at least 4 needed for the Well-Spring).`;
       }
     },
     ch3_canopy: {
@@ -192,11 +192,11 @@
     side_relic_hunter: {
       id: 'side_relic_hunter', type: 'side', act: 3, title: 'Keepsakes of the Four Trails',
       giver: 'Notice Board', locationHint: 'All 4 Exterior Regions',
-      desc: 'Track down all 8 keepsake chests hidden across Emberbrook Square, Briarwood Orchard, Mossveil Woods, and Saltcrest Point.',
+      desc: 'Track down all 12 keepsake chests hidden across Emberbrook’s regions.',
       rewardCoins: 75, rewardXp: 60,
       getStatus(st) {
         const n = st.chests.length;
-        return n >= 8 ? 'All 8 valley keepsake chests recovered!' : `Keepsake chests opened (${n}/8).`;
+        return n >= 12 ? 'All 12 valley keepsake chests recovered!' : `Keepsake chests opened (${n}/12).`;
       }
     }
   };
@@ -229,7 +229,7 @@
   const ACHIEVEMENTS = [
     { id: 'ach_settled',   title: 'Home Sweet Cottage', icon: '🏡', desc: 'Complete Chapter 1 and settle into Emberbrook.', check: st => !!st.worldFlags.chapter1Settled },
     { id: 'ach_first_chime', title: 'First Resonance', icon: '🔔', desc: 'Awaken your first Tide-Chime.', check: st => st.echoes.length >= 1 },
-    { id: 'ach_all_chimes', title: 'Complete Harmony', icon: '🌟', desc: 'Awaken all 8 valley Tide-Chimes.', check: st => st.echoes.length >= 8 },
+    { id: 'ach_all_chimes', title: 'Complete Harmony', icon: '🌟', desc: 'Awaken all 12 valley Tide-Chimes.', check: st => st.echoes.length >= 12 },
     { id: 'ach_well',      title: 'The Quiet Tide', icon: '🌊', desc: 'Awaken the Well-Spring and welcome the ferry.', check: st => !!st.worldFlags.wellAwakened },
     { id: 'ach_vault',     title: 'Beneath the Moss', icon: '💎', desc: 'Unlock and enter the Astral Vault.', check: st => st.discoveredRegions.includes('ruin_vault') },
     { id: 'ach_puzzles',   title: 'Valley Sleuth', icon: '🧩', desc: 'Solve all 4 environmental puzzles.', check: st => st.story?.puzzles && Object.values(st.story.puzzles).every(Boolean) },
@@ -237,7 +237,7 @@
     { id: 'ach_first_fish', title: 'First Tug', icon: '🐟', desc: 'Reel in your first fish.', check: st => (st.fishing.totalCaught || 0) >= 1 },
     { id: 'ach_angler_6',  title: 'Coastal Angler', icon: '🎣', desc: 'Log 6 different fish species.', check: st => Object.keys(st.fishing.records || {}).length >= 6 },
     { id: 'ach_leviathan', title: 'Tide-Singer Myth', icon: '🐉', desc: 'Catch the legendary Tide-Singer Leviathan.', check: st => !!(st.fishing.records && st.fishing.records.lantern_leviathan) },
-    { id: 'ach_all_chests', title: 'Keepsake Seeker', icon: '🧰', desc: 'Open all 8 hidden keepsake chests.', check: st => st.chests.length >= 8 },
+    { id: 'ach_all_chests', title: 'Keepsake Seeker', icon: '🧰', desc: 'Open all 12 hidden keepsake chests.', check: st => st.chests.length >= 12 },
     { id: 'ach_cat',       title: 'Whiskered Friend', icon: '🐱', desc: 'Befriend Marmalade with the Cedar Whistle.', check: st => !!st.worldFlags.catAdopted },
     { id: 'ach_dorian',    title: 'Cleared Horizons', icon: '🔭', desc: 'Resolve the standoff with Dr. Dorian.', check: st => !!st.worldFlags.dorianOutcome },
     { id: 'ach_rank5',     title: 'Seasoned Surveyor', icon: '★', desc: 'Reach Surveyor Rank 5.', check: st => (st.rank?.level || 1) >= 5 },

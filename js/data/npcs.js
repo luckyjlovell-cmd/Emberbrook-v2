@@ -135,7 +135,7 @@
           {
             label: ec >= 4 && st.worldFlags.dorianOutcome
               ? '“We’re ready to awaken the Emberbrook Well-Spring!”'
-              : `Ask about the Tide-Chimes (${ec}/8) & Saltcrest Point.`,
+              : `Ask about the Tide-Chimes (${ec}/12) & Saltcrest Point.`,
             axis: 'courage', delta: 1,
             reply: ec >= 4 && st.worldFlags.dorianOutcome
               ? 'Step right up to the central Well-Spring beside me and hold up Aunt Maren’s lamp—the whole valley is ready to sing!'
@@ -211,7 +211,7 @@
           {
             label: `Ask for hidden chest hints (${8 - st.chests.length} left).`,
             axis: 'pragmatism', delta: 1,
-            reply: st.chests.length >= 8
+            reply: st.chests.length >= 12
               ? 'You found ALL EIGHT chests?! You’ve officially out-scouted me!'
               : `There are still ${8 - st.chests.length} unopened chests out there! Check the windmill terrace in Briarwood Orchard, near the mossy arch in Mossveil Woods, and the upper garden terrace on Saltcrest Point.`
           },
